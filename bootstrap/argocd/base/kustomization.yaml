@@ -1,0 +1,8 @@
+# Argo CD base: manifiesto oficial con versión fija.
+# Para HA en producción: cambiar install.yaml por ha/install.yaml (misma versión).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - namespace.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml

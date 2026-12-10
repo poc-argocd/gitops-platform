@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  # Sin webhooks (GitHub no llega a localhost): Argo revisa Git cada 60s.
+  timeout.reconciliation: 60s
+  # Permite inflar charts de Helm con helmCharts: de Kustomize (addons, F5).
+  kustomize.buildOptions: --enable-helm
+  # Banner para distinguir la instancia en la interfaz.
+  ui.bannercontent: "Argo CD NO-PROD (gestiona dev, qa y uat)"
+  ui.bannerpermanent: "true"
+  admin.enabled: "true"
