@@ -8,6 +8,6 @@ data:
   # Permite inflar charts de Helm con helmCharts: de Kustomize (addons, F5).
   kustomize.buildOptions: --enable-helm
   # Banner para distinguir la instancia en la interfaz.
-  ui.bannercontent: "Argo CD NO-PROD (gestiona dev, qa y uat)"
+  ui.bannercontent: "Argo CD NO-PROD · gestiona dev, qa y uat · autogestionado desde Git"
   ui.bannerpermanent: "true"
   admin.enabled: "true"
