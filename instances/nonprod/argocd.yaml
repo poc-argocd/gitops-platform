@@ -1,0 +1,26 @@
+# Argo CD gestionándose a sí mismo.
+# prune desactivado y SIN finalizer: si esta Application se borra o el overlay
+# queda mal, Argo CD no se borra a sí mismo. Re-bootstrap: scripts/bootstrap-argocd nonprod
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/poc-argocd/gitops-platform.git
+    targetRevision: main
+    path: bootstrap/argocd/overlays/nonprod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - PruneLast=true

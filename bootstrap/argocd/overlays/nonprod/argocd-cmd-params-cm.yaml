@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmd-params-cm
+data:
+  # Acceso solo por kubectl port-forward, sin Ingress ni TLS propio.
+  server.insecure: "true"

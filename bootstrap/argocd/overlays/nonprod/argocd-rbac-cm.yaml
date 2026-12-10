@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+data:
+  # POC: solo el usuario admin local. Cualquier otro usuario, solo lectura.
+  policy.default: role:readonly

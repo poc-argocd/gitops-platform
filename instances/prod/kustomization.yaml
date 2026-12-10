@@ -1,0 +1,7 @@
+# Lo que gestiona esta instancia de Argo CD (lo lee el root app).
+# F4 agrega projects y clusters; F5 addons; F6 applicationsets.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - argocd.yaml
