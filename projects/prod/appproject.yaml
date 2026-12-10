@@ -1,0 +1,30 @@
+# Project de aplicaciones del ambiente prod.
+# Solo lee gitops-apps y solo despliega en el cluster de prod.
+# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: prod
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Apps de prod (cluster k3d-prod, el mismo de Argo prod)
+  sourceRepos:
+    - https://github.com/poc-argocd/gitops-apps.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist: []
+  # Avisa (sin borrar) si en los namespaces de prod hay recursos que no vienen de Git.
+  orphanedResources:
+    warn: true
+  # Ventana de sync: prod solo sincroniza de :00 a :29 de cada hora (hora de Lima).
+  # Fuera de ella Argo no sincroniza, ni automático ni manual (manualSync: false).
+  syncWindows:
+    - kind: allow
+      schedule: "0 * * * *"
+      duration: 30m
+      timeZone: America/Lima
+      applications:
+        - "*"
+      manualSync: false

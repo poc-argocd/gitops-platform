@@ -1,0 +1,17 @@
+# Project de aplicaciones del ambiente qa.
+# Solo lee gitops-apps y solo despliega en el cluster de qa.
+# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: qa
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Apps de qa (cluster k3d-qa)
+  sourceRepos:
+    - https://github.com/poc-argocd/gitops-apps.git
+  destinations:
+    - server: https://k3d-qa-serverlb:6443
+      namespace: "*"
+  clusterResourceWhitelist: []
