@@ -10,3 +10,6 @@ kubeconfig*
 .DS_Store
 .idea/
 .vscode/
+
+# Charts que descarga "kustomize build --enable-helm" al probar en local
+charts/

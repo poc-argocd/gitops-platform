@@ -1,5 +1,5 @@
 # Lo que gestiona esta instancia de Argo CD (lo lee el root app).
-# F5 agrega addons; F6 applicationsets.
+# F5: addons (ESO) vía ApplicationSet. F6: applicationsets de apps.
 # Los Secrets de qa y uat NO están aquí: llevan token y los crea scripts/registrar-clusters.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -12,3 +12,4 @@ resources:
   - ../../projects/qa
   - ../../projects/uat
   - ../../clusters/nonprod
+  - ../../applicationsets/addons
