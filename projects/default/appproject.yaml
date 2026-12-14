@@ -1,0 +1,16 @@
+# Project "default" CERRADO: sin repos, sin destinos y sin recursos de cluster.
+# Argo CD lo crea solo y no se puede borrar; si queda abierto, cualquier Application
+# sin project explícito podría desplegar cualquier cosa en cualquier cluster.
+# Declararlo aquí hace que root lo mantenga cerrado (selfHeal revierte cambios manuales).
+# Ojo: si se quita de instances/, root lo borra (prune) y Argo lo recrea ABIERTO.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Cerrado a propósito. Usar platform, dev, qa, uat o prod.
+  sourceRepos: []
+  destinations: []
+  clusterResourceWhitelist: []

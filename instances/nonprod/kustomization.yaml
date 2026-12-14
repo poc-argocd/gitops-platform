@@ -6,6 +6,7 @@ kind: Kustomization
 namespace: argocd
 resources:
   - argocd.yaml
+  - ../../projects/default
   - ../../projects/platform
   - ../../projects/dev
   - ../../projects/qa
