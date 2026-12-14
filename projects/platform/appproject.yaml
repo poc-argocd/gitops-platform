@@ -1,0 +1,19 @@
+# Project del equipo de plataforma: el propio Argo CD (root, argocd) y los addons (F5).
+# Es el ÚNICO project que puede crear recursos de nivel cluster (CRDs, ClusterRoles, Namespaces…).
+# Destino '*': cualquier cluster que conozca ESTA instancia (no-prod: dev, qa, uat; prod: prod).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Plataforma - Argo CD y addons de cluster
+  sourceRepos:
+    - https://github.com/poc-argocd/gitops-platform.git
+  destinations:
+    - server: "*"
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

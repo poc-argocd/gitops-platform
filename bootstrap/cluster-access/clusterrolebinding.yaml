@@ -1,0 +1,15 @@
+# Permisos de administrador del cluster, igual que hace "argocd cluster add".
+# Los necesita el project platform (CRDs y addons). Los projects de apps los
+# restringe Argo CD, no Kubernetes.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: argocd-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: argocd-manager
+    namespace: kube-system

@@ -1,0 +1,9 @@
+# Secret de token de larga duración para argocd-manager. Va VACÍO a Git:
+# Kubernetes rellena "token" y "ca.crt" dentro del cluster.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: argocd-manager-token
+  annotations:
+    kubernetes.io/service-account.name: argocd-manager
+type: kubernetes.io/service-account-token

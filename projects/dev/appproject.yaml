@@ -1,0 +1,17 @@
+# Project de aplicaciones del ambiente dev.
+# Solo lee gitops-apps y solo despliega en el cluster de dev.
+# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Apps de dev (cluster k3d-dev, el mismo de Argo no-prod)
+  sourceRepos:
+    - https://github.com/poc-argocd/gitops-apps.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist: []

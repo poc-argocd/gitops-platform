@@ -1,0 +1,17 @@
+# Registro declarativo del cluster donde corre esta instancia de Argo CD ("in-cluster"),
+# con nombre "dev" y label env=dev para que el cluster generator de F5 lo encuentre.
+# No lleva token: Argo usa su propia ServiceAccount dentro del cluster. Por eso SÍ puede ir a Git.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-dev
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+    env: dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+type: Opaque
+stringData:
+  name: dev
+  server: https://kubernetes.default.svc
+  config: '{"tlsClientConfig":{"insecure":false}}'

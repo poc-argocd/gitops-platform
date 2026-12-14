@@ -1,0 +1,17 @@
+# Project de aplicaciones del ambiente uat.
+# Solo lee gitops-apps y solo despliega en el cluster de uat.
+# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: uat
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  description: Apps de uat (cluster k3d-uat)
+  sourceRepos:
+    - https://github.com/poc-argocd/gitops-apps.git
+  destinations:
+    - server: https://k3d-uat-serverlb:6443
+      namespace: "*"
+  clusterResourceWhitelist: []

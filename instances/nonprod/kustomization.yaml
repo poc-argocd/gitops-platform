@@ -1,7 +1,13 @@
 # Lo que gestiona esta instancia de Argo CD (lo lee el root app).
-# F4 agrega projects y clusters; F5 addons; F6 applicationsets.
+# F5 agrega addons; F6 applicationsets.
+# Los Secrets de qa y uat NO están aquí: llevan token y los crea scripts/registrar-clusters.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: argocd
 resources:
   - argocd.yaml
+  - ../../projects/platform
+  - ../../projects/dev
+  - ../../projects/qa
+  - ../../projects/uat
+  - ../../clusters/nonprod

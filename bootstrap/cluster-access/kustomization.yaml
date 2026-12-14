@@ -1,0 +1,10 @@
+# Lo que necesita Argo CD no-prod para entrar a un cluster remoto (qa, uat).
+# Se aplica a mano en ese cluster con scripts/registrar-clusters (Argo aún no lo conoce).
+# No contiene valores secretos: el token lo genera Kubernetes dentro del cluster.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kube-system
+resources:
+  - serviceaccount.yaml
+  - clusterrolebinding.yaml
+  - token.yaml
