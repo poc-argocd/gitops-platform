@@ -1,6 +1,6 @@
 # Project de aplicaciones del ambiente qa.
 # Solo lee gitops-apps y solo despliega en el cluster de qa.
-# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+# De nivel cluster solo puede crear Namespaces (para CreateNamespace=true); nada más (ni CRDs, ni ClusterRoles).
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -14,4 +14,6 @@ spec:
   destinations:
     - server: https://k3d-qa-serverlb:6443
       namespace: "*"
-  clusterResourceWhitelist: []
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

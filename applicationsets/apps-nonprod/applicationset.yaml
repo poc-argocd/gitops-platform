@@ -1,0 +1,51 @@
+# Una Application por cada carpeta apps/<app>/overlays/<env> de gitops-apps, EXCEPTO prod.
+# El nombre de la carpeta del overlay decide todo: project, cluster de destino y nombre de la Application.
+#   apps/pagos-api/overlays/qa  ->  Application pagos-api-qa, project qa, cluster "qa", namespace pagos-api
+# Una app nueva (apps/otra-app/overlays/...) aparece sola, sin tocar este archivo.
+# Solo va en la instancia no-prod. Si alguien crea overlays/prod, aquí se excluye; lo despliega apps-prod.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps-nonprod
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/poc-argocd/gitops-apps.git
+        revision: main
+        directories:
+          - path: apps/*/overlays/*
+          - path: apps/*/overlays/prod
+            exclude: true
+  template:
+    metadata:
+      name: '{{ index .path.segments 1 }}-{{ .path.basename }}'
+      labels:
+        app: '{{ index .path.segments 1 }}'
+        env: '{{ .path.basename }}'
+    spec:
+      project: '{{ .path.basename }}'
+      source:
+        repoURL: https://github.com/poc-argocd/gitops-apps.git
+        targetRevision: main
+        path: '{{ .path.path }}'
+      destination:
+        name: '{{ .path.basename }}'
+        namespace: '{{ index .path.segments 1 }}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - ServerSideApply=true
+          - PruneLast=true
+          - CreateNamespace=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 3m

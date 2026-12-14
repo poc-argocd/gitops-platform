@@ -10,3 +10,4 @@ resources:
   - ../../projects/prod
   - ../../clusters/prod
   - ../../applicationsets/addons
+  - ../../applicationsets/apps-prod

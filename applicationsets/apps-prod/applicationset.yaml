@@ -1,0 +1,48 @@
+# Una Application por cada carpeta apps/<app>/overlays/prod de gitops-apps (solo prod).
+# Solo va en la instancia prod (k3d-prod).
+# Sync automático, pero el project prod tiene una ventana: solo sincroniza de :00 a :29 (hora de Lima).
+# Fuera de la ventana el cambio queda "OutOfSync" esperando; ni siquiera un sync manual pasa (manualSync: false).
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps-prod
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/poc-argocd/gitops-apps.git
+        revision: main
+        directories:
+          - path: apps/*/overlays/prod
+  template:
+    metadata:
+      name: '{{ index .path.segments 1 }}-prod'
+      labels:
+        app: '{{ index .path.segments 1 }}'
+        env: prod
+    spec:
+      project: prod
+      source:
+        repoURL: https://github.com/poc-argocd/gitops-apps.git
+        targetRevision: main
+        path: '{{ .path.path }}'
+      destination:
+        name: prod
+        namespace: '{{ index .path.segments 1 }}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - ServerSideApply=true
+          - PruneLast=true
+          - CreateNamespace=true
+        retry:
+          limit: 5
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 3m

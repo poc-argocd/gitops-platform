@@ -13,3 +13,4 @@ resources:
   - ../../projects/uat
   - ../../clusters/nonprod
   - ../../applicationsets/addons
+  - ../../applicationsets/apps-nonprod
