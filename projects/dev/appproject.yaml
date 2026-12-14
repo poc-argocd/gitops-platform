@@ -1,6 +1,6 @@
 # Project de aplicaciones del ambiente dev.
 # Solo lee gitops-apps y solo despliega en el cluster de dev.
-# clusterResourceWhitelist vacío: no puede crear nada de nivel cluster.
+# De nivel cluster solo puede crear Namespaces (para CreateNamespace=true); nada más (ni CRDs, ni ClusterRoles).
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -14,4 +14,6 @@ spec:
   destinations:
     - server: https://kubernetes.default.svc
       namespace: "*"
-  clusterResourceWhitelist: []
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
