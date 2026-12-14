@@ -1,0 +1,7 @@
+# Addons del cluster uat: todo igual que la base, salvo los valores falsos del store "fake".
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - path: patch-clustersecretstore.yaml
