@@ -2,6 +2,11 @@
 # Hoy: External Secrets Operator (ESO) + un ClusterSecretStore "fake".
 # ESO solo se distribuye como chart de Helm: Kustomize lo "infla" (helm template) gracias a
 # kustomize.buildOptions: --enable-helm en argocd-cm. Nuestras apps NO usan Helm.
+#
+# El chart está COPIADO en charts/external-secrets-2.15.0/ ("vendorizado"). Si esa carpeta existe,
+# Kustomize no descarga nada. Así se evita la carrera entre las apps de dev/qa/uat (ver docs/f5-addons.md)
+# y Argo no depende de internet. Para actualizar: borrar la carpeta, cambiar "version" aquí y correr
+#   helm pull external-secrets --repo https://charts.external-secrets.io --version <v> --untar --untardir charts/external-secrets-<v>
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
